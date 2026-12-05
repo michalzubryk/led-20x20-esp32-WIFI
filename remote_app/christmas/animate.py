@@ -19,7 +19,7 @@ def main():
     for tx,ty in [(9,5),(8,8),(12,10),(6,12),(10,13),(13,15),(8,16)]:
         chosen=min((p for p in available if p not in anchors),key=lambda p:(p[0]-tx)**2+(p[1]-ty)**2)
         anchors.append(chosen)
-    colors=[(255,30,40),(20,170,255),(255,220,40),(255,70,200)]
+    colors=[(255,0,0),(20,170,255),(255,166,0),(255,70,200)]
     frames=[]
     for t in range(8):
         f=base.copy()

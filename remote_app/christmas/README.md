@@ -9,3 +9,9 @@ Modyfikacje w tym projekcie: przycięcie przezroczystego marginesu, skalowanie d
 ## Kolory prezentu
 
 Prezent ma paletę dostosowaną do LED: nasycona czerwień wstążki bez domieszki zielonego i niebieskiego oraz cieplejszy żółty pudełka (zielony ograniczony do 65% czerwonego, niebieski wyzerowany). Zachowano cieniowanie i czarne tło. Korekta dotyczy tylko tej grafiki oraz jej klatki w pokazie świątecznym; nie zmienia globalnej jasności ani kolejności RGB urządzenia. Funkcja `gift_led_colors` w `prepare.py` odtwarza tę korektę.
+
+## Korekta pozostałych palet LED
+
+`../asset_palette.py` zawiera selektywną korektę kolorów w generatorach pakietów. Czerwone elementy stroju Mikołaja otrzymują nasyconą czerwień; żółcie dzwonka, gwiazdki, ozdoby na szczycie choinki, płomieni i wybranych fragmentów dyni są ocieplone. Poprawione są również odpowiednie klatki animacji i pokazu. Zachowano tło, cieniowanie, liczbę i czas klatek, biel, odcienie skóry oraz celowe zielenie, niebieskości i fiolety. To dobór palet ilustracji na podstawie obserwacji lampek, nie uniwersalna kalibracja wszystkich LED. Wygląd na monitorze może być bardziej pomarańczowy niż na fizycznych diodach.
+
+Ponowne wygenerowanie pakietów wymaga zachowania pliku `asset_palette.py` w katalogu nadrzędnym. Importery pomijają istniejące nazwy — aktualizacja istniejącej biblioteki wymaga zmiany klatek danego kształtu przez API; nie trzeba zmieniać firmware ani globalnej kolejności RGB.

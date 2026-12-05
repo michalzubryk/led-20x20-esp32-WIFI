@@ -4,6 +4,9 @@ import hashlib,json,urllib.request
 from pathlib import Path
 from PIL import Image,ImageDraw
 ROOT=Path(__file__).resolve().parent
+import sys
+sys.path.insert(0,str(ROOT.parent))
+from asset_palette import correct_frame
 ICONS=[("1F384","Choinka"),("1F385","Mikołaj"),("1F381","Prezent"),
        ("26C4","Bałwan"),("2744","Śnieżynka"),("1F514","Dzwonek"),
        ("1F31F","Gwiazdka"),("1F56F","Świeca"),("1F98C","Jelonek"),("1F9E6","Skarpety")]
@@ -35,6 +38,8 @@ def download(item):
         canvas=Image.new("RGB",(20,20))
         canvas.paste(image,((20-image.width)//2,(20-image.height)//2),image.getchannel("A"))
         if code=="1F381":canvas=gift_led_colors(canvas)
+        profile={"1F384":"tree","1F385":"santa","1F514":"gold","1F31F":"gold","1F56F":"flame"}.get(code)
+        if profile:canvas=Image.frombytes("RGB",(20,20),bytes(correct_frame(canvas.tobytes(),profile)))
         frame=list(canvas.tobytes())
         canvas.save(ROOT/(code+"-20.png"))
     return {"name":"Święta · "+name,"frames":[frame],"durationMs":1000},dict(code=code,name=name,source=url,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
@@ -45,7 +50,8 @@ def main():
     shapes.append(dict(name="Święta · Pokaz wszystkich",frames=[s["frames"][0] for s in shapes],durationMs=1500))
     (ROOT/"shapes.json").write_text(json.dumps(shapes,ensure_ascii=False))
     (ROOT/"sources.json").write_text(json.dumps([s for _,s in results],ensure_ascii=False,indent=2))
-    with urllib.request.urlopen(BASE+"LICENSE.txt",timeout=30) as r:(ROOT/"LICENSE.txt").write_bytes(r.read())
+    if not (ROOT/"LICENSE.txt").exists():
+        with urllib.request.urlopen(BASE+"LICENSE.txt",timeout=30) as r:(ROOT/"LICENSE.txt").write_bytes(r.read())
     # Contact sheet is a review artifact, not used to drive LEDs.
     sheet=Image.new("RGB",(500,240),"#172132");d=ImageDraw.Draw(sheet)
     for i,(code,name) in enumerate(ICONS):

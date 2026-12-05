@@ -3,10 +3,14 @@ from pathlib import Path
 import hashlib,json,math,urllib.request
 from PIL import Image,ImageDraw,ImageFont
 ROOT=Path(__file__).resolve().parent
+import sys
+sys.path.insert(0,str(ROOT.parent))
+from asset_palette import correct_frame
 ICONS=[('1F383','Dynia'),('1F47B','Duch'),('1F987','Nietoperz'),('1F480','Czaszka'),('1F577','Pająk'),('1F578','Pajęczyna'),('1F56F','Świeczka')]
 BASE='https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/618x618/'
 def shape(name,frames,duration=200):
- return dict(name='Halloween · '+name,frames=[list(f.convert('RGB').tobytes()) for f in frames],durationMs=duration,kind='animation' if len(frames)>1 else 'image')
+ profile='pumpkin' if name.startswith('Dynia') else 'flame' if name.startswith('Świeczka') else ''
+ return dict(name='Halloween · '+name,frames=[correct_frame(f.convert('RGB').tobytes(),profile) for f in frames],durationMs=duration,kind='animation' if len(frames)>1 else 'image')
 def main():
  (ROOT/'originals').mkdir(exist_ok=True)
  images={};sources=[];shapes=[]
@@ -20,12 +24,14 @@ def main():
    alpha=im.getchannel('A');im=Image.new('RGBA',im.size,{'1F987':'#ab75ff','1F577':'#ff9050','1F578':'#bbddff'}[code]);im.putalpha(alpha)
   im.thumbnail((18,18),Image.Resampling.LANCZOS)
   canvas=Image.new('RGB',(20,20));canvas.paste(im,((20-im.width)//2,(20-im.height)//2),im)
+  profile={'1F383':'pumpkin','1F56F':'flame'}.get(code,'')
+  canvas=Image.frombytes('RGB',(20,20),bytes(correct_frame(canvas.tobytes(),profile)))
   canvas.save(ROOT/(code+'-20.png'));images[name]=canvas;shapes.append(shape(name,[canvas],1000))
   sources.append(dict(code=code,name=name,source=url,sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
  # Pumpkin: carved eyes and mouth glow independently of the pumpkin body.
  frames=[];base=images['Dynia']
  for t in range(12):
-  f=base.copy();d=ImageDraw.Draw(f);glow=int(100+155*(.5+.5*math.sin(t*math.tau/12)))
+  f=base.copy();d=ImageDraw.Draw(f);glow=int(60+106*(.5+.5*math.sin(t*math.tau/12)))
   d.polygon([(5,7),(8,8),(5,9)],fill=(255,glow,5));d.polygon([(14,7),(11,8),(14,9)],fill=(255,glow,5))
   d.line([(6,12),(8,14),(11,14),(13,12)],fill=(255,glow,5),width=1)
   frames.append(f)
