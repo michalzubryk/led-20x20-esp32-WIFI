@@ -8,6 +8,18 @@ ICONS=[("1F384","Choinka"),("1F385","Mikołaj"),("1F381","Prezent"),
        ("26C4","Bałwan"),("2744","Śnieżynka"),("1F514","Dzwonek"),
        ("1F31F","Gwiazdka"),("1F56F","Świeca"),("1F98C","Jelonek"),("1F9E6","Skarpety")]
 BASE="https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/"
+def gift_led_colors(image):
+    """Use saturated red and warm yellow instead of pale RGB artwork colors."""
+    result=Image.new("RGB",image.size)
+    for y in range(image.height):
+        for x in range(image.width):
+            r,g,b=image.getpixel((x,y));level=min(255,round(max(r,g,b)*1.12))
+            if not level:continue
+            # Remove blue from both colors; reduce green in the yellow areas.
+            color=(level,0,0) if r>=1.55*g and r>1.3*b else (level,round(level*.65),0)
+            result.putpixel((x,y),color)
+    return result
+
 def download(item):
     code,name=item;url=BASE+"color/618x618/"+code+".png"
     path=ROOT/"originals"/(code+".png")
@@ -22,6 +34,7 @@ def download(item):
         image.thumbnail((18,18),Image.Resampling.LANCZOS)
         canvas=Image.new("RGB",(20,20))
         canvas.paste(image,((20-image.width)//2,(20-image.height)//2),image.getchannel("A"))
+        if code=="1F381":canvas=gift_led_colors(canvas)
         frame=list(canvas.tobytes())
         canvas.save(ROOT/(code+"-20.png"))
     return {"name":"Święta · "+name,"frames":[frame],"durationMs":1000},dict(code=code,name=name,source=url,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
