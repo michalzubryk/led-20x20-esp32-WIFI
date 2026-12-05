@@ -11,7 +11,12 @@ def correct_frame(frame, profile):
         if red_area and r>1.55*g and r>1.3*b:
             result[i:i+3]=[r,0,0]
             continue
-        # Keep the tree's yellow-green branches; warm only its top decoration.
+        # Pure green branches avoid a cyan cast on the physical curtain.
+        # Applied before animation lamps, so ornaments keep their own colors.
+        if profile=='tree' and y>=5 and g>r and g>1.5*b:
+            result[i:i+3]=[0,g,0]
+            continue
+        # Warm only the tree's top decoration.
         warm=profile in ('gold','flame','pumpkin') or (profile=='tree' and y<=4)
         if profile=='flame' and y>=9:warm=False
         # Avoid neutral whites, blue/purple, brown/orange and genuine greens.

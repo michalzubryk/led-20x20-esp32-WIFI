@@ -15,3 +15,7 @@ Prezent ma paletę dostosowaną do LED: nasycona czerwień wstążki bez domiesz
 `../asset_palette.py` zawiera selektywną korektę kolorów w generatorach pakietów. Czerwone elementy stroju Mikołaja otrzymują nasyconą czerwień; żółcie dzwonka, gwiazdki, ozdoby na szczycie choinki, płomieni i wybranych fragmentów dyni są ocieplone. Poprawione są również odpowiednie klatki animacji i pokazu. Zachowano tło, cieniowanie, liczbę i czas klatek, biel, odcienie skóry oraz celowe zielenie, niebieskości i fiolety. To dobór palet ilustracji na podstawie obserwacji lampek, nie uniwersalna kalibracja wszystkich LED. Wygląd na monitorze może być bardziej pomarańczowy niż na fizycznych diodach.
 
 Ponowne wygenerowanie pakietów wymaga zachowania pliku `asset_palette.py` w katalogu nadrzędnym. Importery pomijają istniejące nazwy — aktualizacja istniejącej biblioteki wymaga zmiany klatek danego kształtu przez API; nie trzeba zmieniać firmware ani globalnej kolejności RGB.
+
+Gałązki choinki statycznej i animowanej używają czystej zieleni RGB `(0, G, 0)`,
+aby uniknąć turkusowego odcienia na lampkach. Jasność i cieniowanie pozostają,
+a gwiazda oraz siedem migających lampek zachowują oddzielne kolory.
