@@ -40,7 +40,7 @@ Panel i API użytkownika wymagają Basic Auth; endpointy `/api/device/*` wymagaj
 | GET `/api/firmware` | Informacje o dostępnej binarce |
 | GET `/firmware/led400.bin` | Pobranie binarki przez użytkownika |
 
-Kształt ma pola `name` (1–60 znaków), `frames` (1–32 tablice po 1200 liczb 0–255), `durationMs` (50–2000) i `kind` (`image`, `animation`, `slideshow`). `image` musi mieć jedną klatkę. `animate=false` w scenie zatrzymuje wybrany motyw na pierwszej klatce. Edytor WWW udostępnia wybrane czasy z dopuszczalnego zakresu.
+Kształt ma pola `name` (1–60 znaków), `frames` (1–32 tablice po 1200 liczb 0–255), `durationMs` (50–2000) i `kind` (`image`, `animation`, `slideshow`). `image` musi mieć jedną klatkę. `animate=false` w scenie zatrzymuje wybrany motyw na pierwszej klatce. Opcjonalne `durationsMs` to tablica czasów 50–2000 ms, dokładnie po jednym na klatkę; ma pierwszeństwo przed wspólnym `durationMs`. Bez tej tablicy stare motywy zachowują dotychczasowe tempo. Edytor WWW pozwala ustawiać czas bieżącej klatki, a kopiowanie/usuwanie/cofanie zachowuje zgodność klatek z ich czasami.
 
 Scena i biblioteka są zapisywane atomowo w `/data/studio.json`. Limit biblioteki wynosi 100 kształtów. Pojedyncze żądanie ma limit 1 MiB. Serwer nie rozpoznaje automatycznie fizycznego typu diod.
 

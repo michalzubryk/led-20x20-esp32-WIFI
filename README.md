@@ -49,6 +49,12 @@ W zakładce **🎮 Gry** można uruchomić **Arkanoida** lub **Tetrisa** i grać
 | ![Mobilne sterowanie Arkanoidem](docs/screenshots/arkanoid.png) | ![Mobilne sterowanie Tetrisem](docs/screenshots/tetris.png) |
 
 
+## Nowy Rok 2027
+
+Nowy filtr **🎆 Nowy Rok** zawiera odliczanie **10 → 0**, napis **2027** i fajerwerki, a także osobne motywy z fajerwerkami oraz stały napis. Pełna sekwencja trwa 17 sekund i powtarza się. Play zaczyna od 10 — nie jest to zegar do północy. Cyfry wyświetlają się po sekundzie, fajerwerki zmieniają się co 200 ms.
+
+[Instrukcja, wszystkie klatki i import pakietu](remote_app/newyear/README.md). Edytor obsługuje teraz czas każdej klatki osobno. Wymaga aktualizacji Dockera; bez zmiany firmware ESP32.
+
 ## Halloween
 
 Pakiet zawiera **7 obrazów i 3 animacje**: dynię, ducha, nietoperza, czaszkę, pająka, pajęczynę i świeczkę, a także świecącą dynię, lewitującego ducha oraz świeczkę z migoczącym płomieniem. Po imporcie wybierz **Moje kształty → Halloween** lub **Animowane**.

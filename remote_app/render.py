@@ -37,6 +37,15 @@ def text_image(text,scale,color):
         x+=g["width"]+1
     return im.resize((width*scale,10*scale),Image.Resampling.NEAREST)
 
+def frame_index(shape,t):
+    durations=shape.get("durationsMs")
+    if not durations:return int(max(0,t)*1000+1e-6)//shape["durationMs"]%len(shape["frames"])
+    phase=int(max(0,t)*1000+1e-6)%sum(durations)
+    for i,duration in enumerate(durations):
+        if phase<duration:return i
+        phase-=duration
+    return 0
+
 def render(c,t,shapes):
     im=Image.new("RGB",(20,20));draw=ImageDraw.Draw(im)
     if not c["enabled"]:return bytes(1200)
@@ -45,7 +54,7 @@ def render(c,t,shapes):
         if c["mode"]=="custom":
             shape=shapes.get(c["shapeId"])
             if not shape:return bytes(1200)
-            frames=shape["frames"];index=int(t*1000/shape["durationMs"])%len(frames) if c["animate"] else 0
+            frames=shape["frames"];index=frame_index(shape,t) if c["animate"] else 0
             tile=Image.frombytes("RGB",(20,20),bytes(frames[index]))
         else:
             text=c["text"] if c["mode"]=="text" else str(c["start"]+int(t))

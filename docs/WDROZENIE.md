@@ -139,6 +139,16 @@ python3 remote_app/christmas/import_shapes.py --url https://led.example.com:1844
 
 Importer pomija nazwy istniejące już w bibliotece. Wbudowane grafiki są w repozytorium, więc nie trzeba pobierać ich ponownie. `prepare.py` odtwarza obrazy z OpenMoji (wymaga internetu i Pillow), a `animate.py` generuje animacje.
 
+### Nowy Rok 2027
+
+Zaktualizuj kontener (`docker compose up -d --build` w `remote_app`), następnie zaimportuj pakiet:
+
+```bash
+python3 remote_app/newyear/import_shapes.py --url https://led.example.com:18443
+```
+
+Wybierz **Moje kształty → Nowy Rok**. Play przy pełnej sekwencji uruchamia 10 → 0, potem 2027 i fajerwerki. Całość powtarza się co 17 sekund; osobno dostępne są też fajerwerki z napisem lub bez oraz nieruchomy rok. To animacja uruchamiana ręcznie, nie zegar do północy. [Opis pakietu i wszystkie klatki](../remote_app/newyear/README.md).
+
 ### Gry: Arkanoid i Tetris
 
 Po aktualizacji aplikacji Docker otwórz **🎮 Gry**, wybierz grę i użyj przycisków na telefonie lub klawiatury. ESP32 pozostaje w trybie **Serwer zdalny** i nie wymaga nowego firmware. Po zakończeniu wraca poprzednia scena. [Pełna instrukcja gier](GRY.md) opisuje sterowanie i zachowanie harmonogramu.

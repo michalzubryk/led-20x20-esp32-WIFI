@@ -55,7 +55,7 @@ class Studio:
                           received=v.get("received",0),framesSent=v.get("framesSent",0),requests=v["requests"]) for k,v in self.devices.items()])
 
 def validate_shape(data):
-    if not isinstance(data,dict) or set(data)-{"name","frames","durationMs","kind"}:raise ValueError("Niepoprawny kształt")
+    if not isinstance(data,dict) or set(data)-{"name","frames","durationMs","durationsMs","kind"}:raise ValueError("Niepoprawny kształt")
     name=data.get("name");frames=data.get("frames");duration=data.get("durationMs",200)
     if not isinstance(name,str) or not name.strip() or len(name)>60:raise ValueError("Nazwa: 1–60 znaków")
     if type(duration) is not int or not 50<=duration<=2000:raise ValueError("Czas klatki 50–2000 ms")
@@ -66,7 +66,13 @@ def validate_shape(data):
     kind=data.get("kind","animation" if len(frames)>1 else "image")
     if kind not in ("image","animation","slideshow") or (kind=="image" and len(frames)!=1):
         raise ValueError("Niepoprawny rodzaj grafiki")
-    return dict(name=name.strip(),frames=frames,durationMs=duration,kind=kind)
+    result=dict(name=name.strip(),frames=frames,durationMs=duration,kind=kind)
+    if "durationsMs" in data:
+        durations=data["durationsMs"]
+        if not isinstance(durations,list) or len(durations)!=len(frames) or any(type(v) is not int or not 50<=v<=2000 for v in durations):
+            raise ValueError("Czasy klatek: po jednej wartości 50–2000 ms na klatkę")
+        result["durationsMs"]=durations
+    return result
 
 def create_app(directory=None,user=None,password=None,token=None):
     user=user or os.environ["BASIC_USER"];password=password or os.environ["BASIC_PASSWORD"];token=token or os.environ["DEVICE_TOKEN"]
